@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function myEmail()  { return request.auth.token.email.lower(); }
+    function isOwner()  { return signedIn() && myEmail() == 'dhiab-salima@univ-eloued.dz'; }
+    function isAdmin()  { return signedIn() && exists(/databases/$(database)/documents/admins/$(myEmail())); }
+    function canRead()  { return isOwner() || isAdmin(); }
+
+    // المشرفون: صاحبة التطبيق فقط تضيفهم وتحذفهم
+    match /admins/{adminEmail} {
+      allow read: if isOwner() || (signedIn() && myEmail() == adminEmail);
+      allow write: if isOwner();
+    }
+
+    match /years/{id}    { allow read: if canRead(); allow write: if isOwner(); }
+    match /settings/{id} { allow read: if canRead(); allow write: if isOwner(); }
+
+    match /groups/{groupId} {
+      allow read: if canRead();
+      allow write: if isOwner();
+
+      match /students/{studentId} {
+        allow read: if canRead();
+        allow create, delete: if isOwner();
+        // المشرف: يغيّر النقاط فقط، وفقط إذا كان السداسي غير مقفل
+        allow update: if isOwner() || (
+          isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['g', 'by', 'at'])
+          && get(/databases/$(database)/documents/groups/$(groupId)).data.sems[resource.data.sem].locked != true
+        );
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "دفتر النقاط",
+  "short_name": "دفتر النقاط",
+  "description": "نقاط وعلامات وملاحظات أفواج الطلبة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf6fa",
+  "theme_color": "#43216f",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
