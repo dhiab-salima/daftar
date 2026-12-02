@@ -1,10 +1,8 @@
-// ضعي هنا إعدادات Firebase الخاصة بمشروعك
-// (Firebase > Paramètres du projet > Vos applications > Configuration du SDK)
 window.FIREBASE_CONFIG = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE.firebaseapp.com",
-  projectId: "PASTE",
-  storageBucket: "PASTE.appspot.com",
-  messagingSenderId: "PASTE",
-  appId: "PASTE"
+  apiKey: "AIzaSyDXHBlUUOsXNFWB1R67Hq2eNEd-vCGldIc",
+  authDomain: "daftar-nuqat.firebaseapp.com",
+  projectId: "daftar-nuqat",
+  storageBucket: "daftar-nuqat.firebasestorage.app",
+  messagingSenderId: "220472381866",
+  appId: "1:220472381866:web:8126a129480ede8c8f9bd3"
 };
